@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-heading: "Poppins", "Inter", system-ui, -apple-system, sans-serif;
+
+  --color-primary-50: #eff6ff;
+  --color-primary-100: #dbeafe;
+  --color-primary-200: #bfdbfe;
+  --color-primary-300: #93c5fd;
+  --color-primary-400: #60a5fa;
+  --color-primary-500: #3b82f6;
+  --color-primary-600: #2563eb;
+  --color-primary-700: #1d4ed8;
+  --color-primary-800: #1e40af;
+  --color-primary-900: #1e3a8a;
+  --color-primary-950: #172554;
+
+  --color-neon-blue: #38bdf8;
+  --color-neon-purple: #a78bfa;
+  --color-neon-green: #34d399;
+
+  --shadow-soft: 0 16px 45px rgba(15, 23, 42, 0.08);
+  --shadow-hover: 0 24px 70px rgba(15, 23, 42, 0.12);
+  --shadow-glow: 0 0 0 1px rgba(56, 189, 248, 0.12), 0 24px 80px rgba(56, 189, 248, 0.12);
+
+  --animate-fade-in: fadeIn 0.35s ease-in-out;
+  --animate-slide-up: slideUp 0.45s ease-out;
+  --animate-slide-in: slideIn 0.35s ease-out;
+  --animate-glow-pulse: glowPulse 3.5s ease-in-out infinite;
+}
+
+@keyframes fadeIn {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+@keyframes slideUp {
+  0% { opacity: 0; transform: translateY(16px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideIn {
+  0% { opacity: 0; transform: translateX(-16px); }
+  100% { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes scaleIn {
+  0% { opacity: 0; transform: scale(0.95); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes glowPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.18); }
+  50% { box-shadow: 0 0 0 24px rgba(56, 189, 248, 0); }
+}
+
+@layer base {
+  body {
+    @apply bg-slate-50 text-slate-900 font-sans antialiased selection:bg-cyan-200 selection:text-cyan-900;
+  }
+  
+  .dark body {
+    @apply bg-slate-950 text-slate-100 selection:bg-cyan-800 selection:text-cyan-50;
+  }
+}
+
+@layer utilities {
+  .glass {
+    @apply bg-white/70 backdrop-blur-xl border border-white/20 shadow-soft dark:bg-slate-900/70 dark:border-slate-800/50;
+  }
+  
+  .glass-card {
+    @apply bg-white/90 backdrop-blur-lg border border-slate-200 shadow-soft transition-all duration-300 hover:shadow-hover dark:bg-slate-900/90 dark:border-slate-800;
+  }
+
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-cyan-500 via-blue-500 to-indigo-500;
+  }
+}
